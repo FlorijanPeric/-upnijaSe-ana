@@ -1,0 +1,13 @@
+{
+  "naslov": "Spominjamo se",
+  "uvod": "Utrinki iz življenja naše župnije – z maš, praznovanj, oratorija in srečanj.",
+  "povabilo": "Pošljite nam jih ali jih prinesite v župnišče – najlepše bomo objavili tukaj. Fotografije, na katerih so otroci, objavimo samo s soglasjem staršev.",
+  "slike": [
+    { "slika": "/img/novice/martinova-2026/psm5.jpg", "opis": "Martinova nedelja 2026 – pred cerkvijo", "otroci": false, "soglasje": false },
+    { "slika": "/img/novice/martinova-2026/psm4.jpg", "opis": "Martinovi rogljički", "otroci": false, "soglasje": false },
+    { "slika": "/img/novice/martinova-2026/psm3.jpg", "opis": "Prapor sv. Martina", "otroci": false, "soglasje": false },
+    { "slika": "/img/novice/martinova-2026/psm1.jpg", "opis": "Martinova nedelja 2026 – sveta maša", "otroci": true, "soglasje": false },
+    { "slika": "/img/novice/martinova-2026/psm6.jpg", "opis": "Kosovelov trg in cerkev sv. Martina", "otroci": false, "soglasje": false },
+    { "slika": "/img/novice/martinova-2026/psm2.jpg", "opis": "Martinova nedelja 2026", "otroci": false, "soglasje": false }
+  ]
+}

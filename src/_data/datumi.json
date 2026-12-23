@@ -1,17 +1,64 @@
 {
   "prazniki": [
-    { "datum": "2026-12-04", "opis": "Prvi petek – obhajilo bolnikov v Domu upokojencev ob 8.45 in po domovih" },
-    { "datum": "2026-12-05", "opis": "Prihod svetega Miklavža v župnijski cerkvi v Sežani" },
-    { "datum": "2026-12-06", "opis": "Sveti Miklavž v Povirju – ob 16.00 na Guri" },
-    { "datum": "2026-12-10", "opis": "Adventni večer ob 19.30 v Pastoralnem domu – škof Jurij Bizjak o knjigi Psalmov" },
-    { "datum": "2026-12-24", "opis": "Sveti večer" },
-    { "datum": "2026-12-25", "opis": "Božič – rojstvo Gospodovo" },
-    { "datum": "2026-12-26", "opis": "Sveti Štefan" },
-    { "datum": "2027-01-01", "opis": "Novo leto – sveta Božja Mati Marija" },
-    { "datum": "2027-01-06", "opis": "Gospodovo razglašenje – sveti trije kralji" }
+    {
+      "datum": "2026-12-04",
+      "opis": "Prvi petek – obhajilo bolnikov v Domu upokojencev ob 8.45 in po domovih",
+      "ikona": "masa"
+    },
+    {
+      "datum": "2026-12-05",
+      "opis": "Prihod svetega Miklavža v župnijski cerkvi v Sežani",
+      "ikona": "darilo"
+    },
+    {
+      "datum": "2026-12-06",
+      "opis": "Sveti Miklavž v Povirju – ob 16.00 na Guri",
+      "ikona": "darilo"
+    },
+    {
+      "datum": "2026-12-10",
+      "opis": "Adventni večer ob 19.30 v Pastoralnem domu – škof Jurij Bizjak o knjigi Psalmov",
+      "ikona": "knjiga"
+    },
+    {
+      "datum": "2026-12-24",
+      "opis": "Sveti večer",
+      "ikona": "sveca",
+      "pomembno": true
+    },
+    {
+      "datum": "2026-12-25",
+      "opis": "Božič – rojstvo Gospodovo",
+      "ikona": "zvezda",
+      "pomembno": true
+    },
+    {
+      "datum": "2026-12-26",
+      "opis": "Sveti Štefan",
+      "ikona": "kriz",
+      "pomembno": false
+    },
+    {
+      "datum": "2027-01-01",
+      "opis": "Novo leto – sveta Božja Mati Marija",
+      "ikona": "kriz",
+      "pomembno": false
+    },
+    {
+      "datum": "2027-01-06",
+      "opis": "Gospodovo razglašenje – sveti trije kralji",
+      "ikona": "zvezda",
+      "pomembno": false
+    }
   ],
   "krst": [
-    { "datum": "2026-05-16", "opis": "v soboto 9. in 16. maja 2026 ob 16.00" },
-    { "datum": "2026-10-24", "opis": "v soboto 17. in 24. oktobra 2026 ob 16.00" }
+    {
+      "datum": "2026-05-16",
+      "opis": "v soboto 9. in 16. maja 2026 ob 16.00"
+    },
+    {
+      "datum": "2026-10-24",
+      "opis": "v soboto 17. in 24. oktobra 2026 ob 16.00"
+    }
   ]
 }

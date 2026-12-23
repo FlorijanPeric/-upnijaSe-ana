@@ -53,6 +53,37 @@ collections:
         widget: markdown
         required: false
         hint: Npr. nagovor ali najpomembnejša obvestila tedna. Prikaže se na prvi strani nad gumbom za PDF.
+      - label: Dogodki tega tedna
+        name: dogodki
+        widget: list
+        required: false
+        summary: "{{fields.datum}} – {{fields.naslov}}"
+        hint: "Na prvi strani se pokažejo 3 dogodki tega tedna in 2 naslednja (»Napovedujemo«). Pomembni imajo prednost. Lahko jih predlaga tudi skripta (npm run dogodki) – vedno jih preglej."
+        fields:
+          - { label: Datum, name: datum, widget: datetime, time_format: false, format: YYYY-MM-DD }
+          - { label: Do (za večdnevne), name: do, widget: datetime, time_format: false, format: YYYY-MM-DD, required: false }
+          - { label: Ura, name: ura, widget: string, required: false, hint: "npr. 19.30" }
+          - { label: Naslov, name: naslov, widget: string, hint: Kratko – največ 6 besed. }
+          - { label: Opis, name: opis, widget: string, required: false }
+          - label: Ikona
+            name: ikona
+            widget: select
+            default: koledar
+            options:
+              - { label: "Koledar (privzeto)", value: koledar }
+              - { label: "Maša (kelih)", value: masa }
+              - { label: "Križ", value: kriz }
+              - { label: "Sveča", value: sveca }
+              - { label: "Zvezda (praznik)", value: zvezda }
+              - { label: "Spoved", value: spoved }
+              - { label: "Hiša (blagoslov, obisk)", value: hisa }
+              - { label: "Srce (dobrodelnost)", value: srce }
+              - { label: "Darilo (Miklavž …)", value: darilo }
+              - { label: "Knjiga (predavanje, verouk)", value: knjiga }
+              - { label: "Skupina (srečanje)", value: skupina }
+              - { label: "Glasba (koncert, zbor)", value: glasba }
+              - { label: "Zvon", value: zvon }
+          - { label: Pomembno (poudarjeno), name: pomembno, widget: boolean, default: false, required: false }
 
   # ------------------------------------------------------------------
   - name: podatki
@@ -89,6 +120,24 @@ collections:
               - { label: Dan, name: dan, widget: string, hint: "Npr. »Sveti večer, 24. 12.«" }
               - { label: Ure in kraji, name: ure, widget: string, hint: "Npr. »Povir 22.00 · Sežana 24.00«" }
 
+      - name: spomini
+        label: Spominjamo se (fotografije župljanov)
+        file: src/_data/spomini.json
+        fields:
+          - { label: Naslov rubrike, name: naslov, widget: string }
+          - { label: Uvod, name: uvod, widget: string, required: false }
+          - { label: Povabilo k pošiljanju, name: povabilo, widget: text }
+          - label: Fotografije
+            name: slike
+            widget: list
+            summary: "{{fields.opis}}"
+            hint: "Na prvi strani je največ 6 fotografij (prvih). Slike z otroki se prikažejo SAMO, če je označeno soglasje staršev."
+            fields:
+              - { label: Slika, name: slika, widget: image, media_folder: /src/img/spomini, public_folder: /img/spomini }
+              - { label: Opis, name: opis, widget: string, required: false }
+              - { label: Na sliki so otroci, name: otroci, widget: boolean, default: false }
+              - { label: Soglasje staršev pridobljeno, name: soglasje, widget: boolean, default: false, hint: Označi samo, če imaš pisno soglasje staršev vseh otrok na sliki. }
+
       - name: galerija
         label: Slike iz župnije (prva stran)
         file: src/_data/galerija.json
@@ -114,6 +163,25 @@ collections:
             fields:
               - { label: Datum, name: datum, widget: datetime, time_format: false, format: YYYY-MM-DD }
               - { label: Opis, name: opis, widget: string }
+              - label: Ikona
+                name: ikona
+                widget: select
+                required: false
+                options:
+                  - { label: "Koledar (privzeto)", value: koledar }
+                  - { label: "Maša (kelih)", value: masa }
+                  - { label: "Križ", value: kriz }
+                  - { label: "Sveča", value: sveca }
+                  - { label: "Zvezda (praznik)", value: zvezda }
+                  - { label: "Spoved", value: spoved }
+                  - { label: "Hiša (blagoslov, obisk)", value: hisa }
+                  - { label: "Srce (dobrodelnost)", value: srce }
+                  - { label: "Darilo (Miklavž …)", value: darilo }
+                  - { label: "Knjiga (predavanje, verouk)", value: knjiga }
+                  - { label: "Skupina (srečanje)", value: skupina }
+                  - { label: "Glasba (koncert, zbor)", value: glasba }
+                  - { label: "Zvon", value: zvon }
+              - { label: Pomembno (poudarjeno), name: pomembno, widget: boolean, default: false, required: false }
           - label: Termini tečaja priprave na krst
             name: krst
             widget: list

@@ -60,6 +60,31 @@ export default function (eleventyConfig) {
     zadnjiPdf = sPdf ? path.join(path.dirname(sPdf.inputPath), path.basename(sPdf.data.pdf)) : null;
     return vsa;
   });
+  // Dogodki za prvo stran: iz vseh oznanil (polje "dogodki") in iz pomembnih datumov, po datumu.
+  // Kateri so »ta teden« in kateri »napovedujemo«, odloči brskalnik glede na današnji dan (main.js).
+  eleventyConfig.addCollection("dogodki", (api) => {
+    const vsi = [];
+    for (const o of api.getFilteredByGlob("src/oznanila/*/index.md")) {
+      for (const d of o.data.dogodki || []) vsi.push({ ...d, vir: "oznanila" });
+    }
+    const datumi = api.getAll()[0]?.data?.datumi?.prazniki || [];
+    for (const d of datumi) vsi.push({ datum: d.datum, naslov: d.opis, ikona: d.ikona, pomembno: d.pomembno, vir: "datumi" });
+    return vsi
+      .filter((d) => d.datum && d.naslov)
+      .map((d) => ({ ...d, iso: toDate(d.datum).toISOString().slice(0, 10), isoDo: d.do ? toDate(d.do).toISOString().slice(0, 10) : null }))
+      .sort((a, b) => (a.iso < b.iso ? -1 : a.iso > b.iso ? 1 : 0));
+  });
+  // Spominjamo se: slike z otroki samo s soglasjem staršev
+  eleventyConfig.addFilter("vidniSpomini", (slike) => {
+    const v = (slike || []).filter((s) => s.slika && (!s.otroci || s.soglasje));
+    return v.slice(0, v.length >= 6 ? 6 : v.length >= 3 ? 3 : v.length); // polne vrstice po 3
+  });
+  // "10.30 in 18.30" iz vrstice urnika
+  eleventyConfig.addFilter("ure", (r) => [r?.dopoldne, r?.popoldne].filter(Boolean).join(" in "));
+  const MESECI = ["jan", "feb", "mar", "apr", "maj", "jun", "jul", "avg", "sep", "okt", "nov", "dec"];
+  eleventyConfig.addFilter("mesec", (v) => MESECI[toDate(v).getUTCMonth()]);
+  eleventyConfig.addFilter("danVMesecu", (v) => toDate(v).getUTCDate());
+
   // Zadnja oznanila so vedno dosegljiva tudi na /oznanila.pdf (stari naslov).
   eleventyConfig.on("eleventy.after", ({ dir }) => {
     if (zadnjiPdf) fs.copyFileSync(zadnjiPdf, path.join(dir.output, "oznanila.pdf"));

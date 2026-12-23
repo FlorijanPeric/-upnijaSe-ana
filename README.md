@@ -34,10 +34,29 @@ Klik te odpelje naravnost na pravo mesto v urejevalniku. Obiskovalci teh gumbov 
 Admin strani ni nikjer v povezavah in je označena z `noindex`. Urejati lahko samo tisti,
 ki ima dostop do git repoja – brez prijave se ne da ničesar spremeniti.
 
+## Prva stran: dogodki in »Spominjamo se«
+
+- **Ta teden v župniji**: tedenska oznanila + 3 dogodki tega tedna. **Napovedujemo**: naslednja 2 dogodka.
+  Dogodki pridejo iz polja *Dogodki tega tedna* pri vsakih oznanilih in iz *Pomembnih datumov*.
+  Brskalnik sam izbere, kateri so ta teden (pomembni imajo prednost); pretekli se skrijejo.
+- Vsak dogodek ima **ikono** (izbira v urejevalniku) in lahko je označen kot **pomemben** (poudarjen okvir).
+- **Spominjamo se**: fotografije župljanov (*Datumi, urniki, kontakt → Spominjamo se*). Slike, označene
+  »Na sliki so otroci«, se prikažejo **samo**, če je označeno tudi »Soglasje staršev pridobljeno«.
+
+### Predlog dogodkov iz PDF-ja z jezikovnim modelom
+
+    LLM_BASE_URL=https://api.deepseek.com/v1 LLM_API_KEY=... LLM_MODEL=deepseek-chat npm run dogodki
+    npm run dogodki -- 2026-12-20 --suho     # samo pokaže predlog
+
+Skripta prebere PDF najnovejših oznanil, model predlaga dogodke (datum, ura, naslov, opis, ikona, pomembno)
+in jih zapiše v `index.md`. Deluje s katerimkoli OpenAI-združljivim API-jem. **Predlog vedno preglej**
+v urejevalniku, preden objaviš. Ključa nikoli ne shranjuj v repo.
+
 ## Struktura
 
     src/
-      _data/        datumi, bralci, urnik, site, galerija, obvestilo, praznicni (.json); stara.js (arhiv za iskanje)
+      _data/        datumi, bralci, urnik, site, galerija, obvestilo, praznicni, spomini (.json); stara.js (arhiv za iskanje)
+      scripts/      dogodki-iz-oznanil.mjs (predlog dogodkov z modelom)
       oznanila/     en teden = ena mapa (LLLL-MM-DD/index.md + PDF)
       novice/       ena novica = ena .md datoteka
       reportaze/    ena reportaža = ena .md datoteka

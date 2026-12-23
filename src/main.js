@@ -11,6 +11,26 @@
   document.querySelectorAll("[data-od]").forEach(function (el) {
     if (el.getAttribute("data-od") > danes) el.remove();
   });
+  // Prva stran: iz bazena dogodkov izberi 3 za »ta teden« in 2 za »napovedujemo« (pomembni imajo prednost).
+  var bazen = document.getElementById("dogodki-bazen");
+  if (bazen) {
+    var k = new Date(t.getFullYear(), t.getMonth(), t.getDate() + 6);
+    var konec = k.getFullYear() + "-" + ("0" + (k.getMonth() + 1)).slice(-2) + "-" + ("0" + k.getDate()).slice(-2);
+    var vsi = Array.prototype.slice.call(bazen.children);
+    function izberi(seznam, n) {
+      return seznam.slice()
+        .sort(function (a, b) { return (b.hasAttribute("data-pomembno") - a.hasAttribute("data-pomembno")) || (a.dataset.odDne < b.dataset.odDne ? -1 : 1); })
+        .slice(0, n)
+        .sort(function (a, b) { return a.dataset.odDne < b.dataset.odDne ? -1 : 1; });
+    }
+    var teden = vsi.filter(function (li) { return li.dataset.odDne <= konec && li.dataset.doDne >= danes; });
+    var naprej = vsi.filter(function (li) { return li.dataset.odDne > konec; });
+    var cilj1 = document.getElementById("dogodki-teden"), cilj2 = document.getElementById("dogodki-naprej");
+    izberi(teden, 3).forEach(function (li) { cilj1.appendChild(li); });
+    izberi(naprej, 2).forEach(function (li) { li.classList.add("velik"); cilj2.appendChild(li); });
+    bazen.remove();
+  }
+
   document.querySelectorAll("[data-prazno]").forEach(function (list) {
     if (!list.children.length) {
       var p = document.createElement(list.tagName === "UL" ? "li" : "p");
