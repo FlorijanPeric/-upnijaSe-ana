@@ -1,0 +1,10 @@
+---
+layout: base.njk
+title: Reportaže
+description: Poročila o pomembnih dogodkih iz preteklih let v župniji Sežana.
+---
+<h1 class="page-title" data-uredi="reportaze/new" data-uredi-napis="+ Nova reportaža">Reportaže</h1>
+<p>Poročila o pomembnih dogodkih iz preteklih let.</p>
+
+{% set zbirka = "reportaze" %}
+{% for c in collections.reportaze %}{% include "clanek.njk" %}{% endfor %}

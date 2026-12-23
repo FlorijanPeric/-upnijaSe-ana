@@ -1,0 +1,54 @@
+---
+layout: base.njk
+title: Povir
+description: "Cerkev svetega Petra v Povirju – urnik maš, verouk, oratorij in zgodovina nekdanje župnije Povir."
+permalink: /povir/
+---
+<h1 class="page-title">Povir &ndash; cerkev svetega Petra</h1>
+
+<article>
+  <img class="float-right" src="/img/galerija/oratorij.jpg" alt="Oratorij pred cerkvijo sv. Petra v Povirju">
+  <p>Povir je bil stoletja samostojna župnija in nekoč matična župnija tudi za Sežano: Sežana je bila
+  do leta 1862 njena podružnica (kuracija). Ko je Sežana z železnico zrasla, je postala samostojna
+  župnija, Povir pa je ostal svoja župnija s cerkvijo svetega Petra.</p>
+  <p>Po odloku koprskega škofa o preureditvi župnij je župnija Povir od 1.&nbsp;januarja 2018
+  pridružena župniji Sežana. Za Povir zato skrbi sežanski župnik, oznanila pa so skupna.</p>
+  <p><a href="/zgodo.html">Več o zgodovini župnije &rarr;</a></p>
+</article>
+
+<div class="two-col" id="povir-urnik">
+  <article data-uredi="podatki/entries/urnik">
+    <h2>Svete maše v Povirju</h2>
+    <table class="kratko">
+      {%- for r in urnik.mase_povir %}
+      <tr><td>{{ r.dan }}</td><td>{{ r.dopoldne }}{% if r.dopoldne and r.popoldne %}, {% endif %}{{ r.popoldne }}</td></tr>
+      {%- endfor %}
+    </table>
+    <p class="muted">Spremembe so objavljene v <a href="/#oznanila">tedenskih oznanilih</a>.</p>
+  </article>
+
+  <article data-uredi="podatki/entries/urnik">
+    <h2>Verouk v Povirju {{ urnik.verouk_leto }}</h2>
+    <table class="kratko">
+      {%- for r in urnik.verouk_povir %}
+      <tr><td>{{ r.razred }}</td><td>{{ r.dan }} {{ r.ura }}</td></tr>
+      {%- endfor %}
+    </table>
+  </article>
+</div>
+
+<article>
+  <h2>Oratorij</h2>
+  <p>Od leta 2002 vsako poletje pred cerkvijo svetega Petra v Povirju poteka oratorij za otroke
+  iz Sežane in Povirja &ndash; teden iger, delavnic, petja in zgodbe, ki jo otroci na koncu uprizorijo.</p>
+  <p><a href="/novice/#2026-07-31-oratorij-2026">Oratorij 2026</a> &middot; <a href="/reportaze/#oratorij">O oratoriju</a> &middot;
+  <a href="/ora2012/">2012</a> &middot; <a href="/ora2011/">2011</a> &middot; <a href="/ora2010/">2010</a> &middot;
+  <a href="/ora2009/">2009</a> &middot; <a href="/ora2008/">2008</a> &middot; <a href="/ora2006/">2006</a></p>
+</article>
+
+<article>
+  <h2>Gura</h2>
+  <img class="float-right" src="/gura2008/sli01.jpg" alt="Romanje na Guro nad Povirjem">
+  <p>Nad Povirjem je Gura, kamor se župljani odpravimo na družinska romanja in srečanja.</p>
+  <p><a href="/gura2008/">Fotografije z romanja na Guro 2008 &rarr;</a></p>
+</article>

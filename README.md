@@ -1,0 +1,70 @@
+# Župnija Sežana – spletna stran
+
+Statična stran ([Eleventy](https://www.11ty.dev/)) z urejevalnikom vsebine ([Sveltia CMS](https://github.com/sveltia/sveltia-cms)) na `/admin/`.
+
+## Urejanje vsebine
+
+Odpri `https://<domena>/admin/` in se prijavi. Tam lahko:
+
+- dodaš nova **tedenska oznanila** (*Oznanila → Nova*: nedelja + PDF in/ali besedilo). Naslov lahko ostane prazen –
+  samo se izpiše »Veselo oznanilo št. NN« (številka tedna v letu). Na prvi strani so
+  zadnja poudarjena kot »Ta teden«, pod njimi prejšnja dva tedna, vsa starejša so v arhivu na `/oznanila/`. Zadnja so dosegljiva tudi na stalnem naslovu `/oznanila.pdf`.
+- dodajaš/urejaš/skrivaš **novice** in **reportaže** (besedilo + slike),
+- urejaš **pomembne datume**, **termine priprave na krst**, **bralce beril**,
+- urejaš **urnik maš in verouka**, **slike iz župnije** (galerija na vrhu prve strani),
+  kontaktne podatke, uradne ure, GSM župnika in TRR,
+- vklopiš **obvestilo na vrhu strani** (rumena vrstica, npr. »Danes ni večerne maše«) – samo se skrije po izbranem datumu,
+- izpolniš **praznični razpored maš** (npr. Božič): okvir na prvi strani je viden od–do izbranih datumov,
+- urejaš stran **Zakramenti** (*Strani → Zakramenti*).
+
+Naložene slike se same pomanjšajo (najv. 1600 px, WebP), zato lahko nalagaš kar fotografije s telefona.
+Na prvi strani je vrstica **Danes** z današnjimi mašami iz urnika (in dogodkom, če je ta dan med pomembnimi datumi).
+
+Po kliku *Objavi* se spremembe shranijo v git repo, CI pa stran v 1–2 minutah ponovno zgradi.
+Pretekli datumi (prazniki, krst, bralci) se na strani skrijejo sami. Pri pomembnih datumih je gumb
+*+ V koledar*, ki dogodek doda v koledar na telefonu.
+
+**Iskanje** (`/iskanje/`) išče po straneh, novicah, reportažah, oznanilih, urnikih in starem arhivu.
+Indeks se zgradi ob vsaki objavi in je vgrajen v stran – strežnik ni potreben.
+
+**Hitro urejanje:** ko si v tem brskalniku prijavljen v urejevalnik, se na sami strani pri vsakem delu
+prikaže gumb *✎ Uredi* (in *+ Nova novica*, *+ Nova oznanila*), spodaj pa vrstica za urejanje.
+Klik te odpelje naravnost na pravo mesto v urejevalniku. Obiskovalci teh gumbov ne vidijo.
+
+Admin strani ni nikjer v povezavah in je označena z `noindex`. Urejati lahko samo tisti,
+ki ima dostop do git repoja – brez prijave se ne da ničesar spremeniti.
+
+## Struktura
+
+    src/
+      _data/        datumi, bralci, urnik, site, galerija, obvestilo, praznicni (.json); stara.js (arhiv za iskanje)
+      oznanila/     en teden = ena mapa (LLLL-MM-DD/index.md + PDF)
+      novice/       ena novica = ena .md datoteka
+      reportaze/    ena reportaža = ena .md datoteka
+      admin/        urejevalnik (config.yml = kaj se da urejati)
+      img/, files/  slike in PDF-ji
+      *.njk         predloge strani
+    public/         zgrajena stran (ne urejaj, ni v gitu)
+
+## Lokalno
+
+    npm install
+    npm start          # http://localhost:8080
+
+Urejevalnik lokalno: odpri http://localhost:8080/admin/ v Chrome/Edge →
+*Work with Local Repository* → izberi to mapo. Spremembe se zapišejo direktno v `src/`.
+
+## Ob izbiri gostovanja
+
+1. Repo potisni na GitLab (ali GitHub).
+2. V `src/admin/config.yml` izpolni `backend` (repo, in za lasten GitLab še `base_url`, `api_root`, `app_id`).
+   `app_id` dobiš tako, da v GitLabu ustvariš *Application* z redirect URL `https://<domena>/admin/` in scope `api`
+   (ne-zaupna / non-confidential).
+3. `.gitlab-ci.yml` je pripravljen za GitLab Pages. Za druge gostitelje: build ukaz `npm run build`, izhodna mapa `public`.
+4. Urednike dodaj v repo kot člane z vlogo *Developer* ali več.
+
+## Arhiv
+
+Stare podstrani (zgodovina, galerije oratorijev, misijon 2012 …) so v `src/stara/` in se objavijo
+na istih naslovih kot na stari strani, zato stari linki delajo. `aktiv.html`, `opis.html` in
+`report.html` preusmerijo na nove strani.

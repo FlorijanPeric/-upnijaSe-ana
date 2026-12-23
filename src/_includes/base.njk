@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if title %}{{ title }} – {% endif %}{{ site.naslov }}</title>
+{%- set opis = description or 'Župnija svetega Martina Sežana – oznanila, urnik maš, verouk in novice iz župnije Sežana in podružnice Povir.' %}
+<meta name="description" content="{{ opis }}">
+<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="sl_SI">
+<meta property="og:site_name" content="{{ site.naslov }}">
+<meta property="og:title" content="{% if title %}{{ title }} – {% endif %}{{ site.naslov }}">
+<meta property="og:description" content="{{ opis }}">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+<meta property="og:image" content="{{ site.url }}/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#7a1f2b">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+{%- if obvestilo.besedilo %}
+<div class="obvestilo"{% if obvestilo.do %} data-do="{{ obvestilo.do | iso }}"{% endif %} data-uredi="podatki/entries/obvestilo">
+  <div class="wrap">
+    <strong>Obvestilo:</strong> {{ obvestilo.besedilo }}
+    {%- if obvestilo.povezava %} <a href="{{ obvestilo.povezava }}">Več &rarr;</a>{% endif %}
+  </div>
+</div>
+{%- endif %}
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <strong>{{ site.naslov }}</strong>
+      <span>{{ site.podnaslov }}</span>
+    </a>
+    <nav class="nav">
+      {%- set nav = [["/#oznanila", "Oznanila"], ["/#mase", "Maše"], ["/zakramenti/", "Zakramenti"], ["/aktivnosti/", "Aktivnosti"], ["/novice/", "Novice"], ["/predstavitev/", "O župniji"], ["/#kontakt", "Kontakt"]] %}
+      {%- for item in nav %}
+      <a href="{{ item[0] }}"{% if page.url == item[0] or (item[0] == "/#oznanila" and page.url == "/oznanila/") or (item[0] == "/predstavitev/" and page.url == "/povir/") %} aria-current="page"{% endif %}>{{ item[1] }}</a>
+      {%- endfor %}
+      <a href="/iskanje/" class="nav-iskanje"{% if page.url == "/iskanje/" %} aria-current="page"{% endif %} aria-label="Iskanje" title="Iskanje"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg></a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+{{ content | safe }}
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <strong>{{ site.naslov }}</strong><br>
+      {{ site.ulica }}, {{ site.posta }}<br>
+      tel.: <a href="tel:{{ site.telefon_link }}">{{ site.telefon }}</a>
+      {%- if site.gsm %} &middot; GSM: <a href="tel:{{ site.gsm_link }}">{{ site.gsm }}</a>{% endif %}<br>
+      {%- if site.email %}
+      e-pošta: <a href="mailto:{{ site.email }}">{{ site.email }}</a><br>
+      {%- endif %}
+      Župnik: {{ site.zupnik }}
+      {%- if site.trr %}<br>Dar za župnijo: TRR {{ site.trr }}{% endif %}
+    </div>
+    <div>
+      <a href="https://hozana.si/" target="_blank" rel="noopener">Božja beseda za danes</a><br>
+      <a href="https://katoliska-cerkev.si/" target="_blank" rel="noopener">Katoliška Cerkev v Sloveniji</a><br>
+      <a href="https://www.druzina.si/" target="_blank" rel="noopener">Družina</a> &middot;
+      <a href="https://www.ognjisce.si/" target="_blank" rel="noopener">Ognjišče</a> &middot;
+      <a href="https://skavtisezana.si/" target="_blank" rel="noopener">Sežanski skavti</a>
+    </div>
+    <div>
+      <a href="/povir/">Povir</a> &middot; <a href="/reportaze/">Reportaže</a> &middot; <a href="/oznanila/">Arhiv oznanil</a> &middot; <a href="/iskanje/">Iskanje</a><br>
+      Stran ureja: <a href="{{ site.urednik_link }}" target="_blank" rel="noopener">{{ site.urednik }}</a><br>
+      &copy; {{ site.naslov }}
+    </div>
+  </div>
+</footer>
+
+<script src="/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+---
+layout: base.njk
+title: Iskanje
+description: "Iskanje po straneh, novicah, oznanilih in arhivu župnije Sežana."
+permalink: /iskanje/
+eleventyExcludeFromCollections: true
+eleventyImport:
+  collections: ["all", "novice", "reportaze", "oznanila"]
+---
+<h1 class="page-title">Iskanje</h1>
+
+<form class="iskalnik" role="search" onsubmit="return false">
+  <label for="q" class="sr-only">Kaj iščete?</label>
+  <input id="q" name="q" type="search" placeholder="npr. verouk Povir, krst, oratorij 2010 …" autocomplete="off" autofocus>
+</form>
+<p class="muted" id="iskanje-stanje">Iščete lahko po vseh straneh, novicah, reportažah, oznanilih in starem arhivu.</p>
+<ol class="zadetki" id="zadetki"></ol>
+
+<script type="application/json" id="iskalni-indeks">{{ collections.all | iskalniIndeks(stara, urnik, datumi) | safe }}</script>

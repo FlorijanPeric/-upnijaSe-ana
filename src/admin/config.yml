@@ -1,0 +1,241 @@
+# Nastavitve urejevalnika (Sveltia CMS) – https://github.com/sveltia/sveltia-cms
+#
+# GOSTOVANJE ŠE NI DOLOČENO. Ko bo repo na GitLabu/GitHubu, izpolni "backend".
+# Do takrat deluje lokalno: npm start -> http://localhost:8080/admin/
+# -> "Work with Local Repository" (Chrome/Edge) -> izberi mapo ŽupnijaSežana.
+backend:
+  name: gitlab              # ali: github
+  repo: LASTNIK/zupnija-sezana
+  branch: main
+  # Za lasten GitLab strežnik (npr. gitplac.si) še:
+  # base_url: https://gitplac.si
+  # api_root: https://gitplac.si/api/v4
+  # auth_type: pkce
+  # app_id: <Application ID iz GitLab -> Settings -> Applications>
+
+media_folder: src/img/uploads
+public_folder: /img/uploads
+
+# Slike se ob nalaganju same pomanjšajo (najv. 1600 px) in pretvorijo v WebP – fotografija s telefona
+# ima namesto ~5 MB le ~200 KB, zato je stran hitra tudi na telefonu.
+media_libraries:
+  default:
+    config:
+      max_file_size: 20000000
+      transformations:
+        raster_image: { format: webp, quality: 82, width: 1600, height: 1600 }
+
+collections:
+  # ------------------------------------------------------------------
+  - name: oznanila
+    label: Oznanila
+    label_singular: Oznanila
+    icon: description
+    description: >-
+      Vsak teden dodaj nova oznanila. Najnovejša so na prvi strani poudarjena kot »Ta teden«,
+      pod njimi sta prejšnja dva tedna, vsa starejša so v arhivu.
+    folder: src/oznanila
+    path: "{{slug}}/index"
+    slug: "{{datum}}"
+    media_folder: ""
+    public_folder: ""
+    create: true
+    summary: "{{datum}} – {{naslov}}"
+    sortable_fields:
+      fields: [datum, naslov]
+      default: { field: datum, direction: descending }
+    fields:
+      - { label: Nedelja, name: datum, widget: datetime, time_format: false, format: YYYY-MM-DD, hint: Nedelja, za katero veljajo oznanila. }
+      - { label: Naslov (neobvezno), name: naslov, widget: string, required: false, hint: "Pusti prazno – samo se izpiše »Veselo oznanilo št. NN« (številka tedna). Vpiši le, če želiš kaj dodati, npr. »Veselo oznanilo št. 49 – 2. adventna nedelja«." }
+      - { label: PDF z oznanili, name: pdf, widget: file, accept: application/pdf, required: false }
+      - label: Besedilo (neobvezno)
+        name: body
+        widget: markdown
+        required: false
+        hint: Npr. nagovor ali najpomembnejša obvestila tedna. Prikaže se na prvi strani nad gumbom za PDF.
+
+  # ------------------------------------------------------------------
+  - name: podatki
+    label: Datumi, urniki, kontakt
+    icon: event
+    files:
+      - name: obvestilo
+        label: Obvestilo na vrhu strani (nujno)
+        file: src/_data/obvestilo.json
+        fields:
+          - label: Besedilo
+            name: besedilo
+            widget: string
+            required: false
+            hint: "Npr. »Danes zvečer ni svete maše.« Prikaže se v rumeni vrstici na vrhu vseh strani. Pusti prazno = vrstice ni."
+          - { label: Povezava (neobvezno), name: povezava, widget: string, required: false, hint: "Npr. /zakramenti/ ali celoten spletni naslov" }
+          - { label: Prikazuj do (vključno), name: do, widget: datetime, time_format: false, format: YYYY-MM-DD, required: false, hint: Po tem dnevu se obvestilo samo skrije. }
+
+      - name: praznicni
+        label: Praznični razpored maš (Božič, Velika noč …)
+        file: src/_data/praznicni.json
+        fields:
+          - { label: Naslov, name: naslov, widget: string, required: false, hint: "Npr. »Božič 2026« ali »Velika noč 2027«. Pusti prazno = okvirja ni." }
+          - { label: Prikazuj od, name: od, widget: datetime, time_format: false, format: YYYY-MM-DD }
+          - { label: Prikazuj do (vključno), name: do, widget: datetime, time_format: false, format: YYYY-MM-DD }
+          - { label: Uvod (neobvezno), name: uvod, widget: text, required: false }
+          - label: Maše
+            name: mase
+            widget: list
+            required: false
+            summary: "{{fields.dan}}: {{fields.ure}}"
+            hint: Dokler je seznam prazen, piše »Razpored bo objavljen v oznanilih«.
+            fields:
+              - { label: Dan, name: dan, widget: string, hint: "Npr. »Sveti večer, 24. 12.«" }
+              - { label: Ure in kraji, name: ure, widget: string, hint: "Npr. »Povir 22.00 · Sežana 24.00«" }
+
+      - name: galerija
+        label: Slike iz župnije (prva stran)
+        file: src/_data/galerija.json
+        fields:
+          - label: Slike
+            name: slike
+            widget: list
+            hint: Slike se menjajo na vrhu prve strani. Najlepše so ležeče (široke) fotografije.
+            summary: "{{fields.opis}}"
+            fields:
+              - { label: Slika, name: slika, widget: image, media_folder: /src/img/galerija, public_folder: /img/galerija }
+              - { label: Opis, name: opis, widget: string, required: false }
+
+      - name: datumi
+        label: Pomembni datumi in priprava na krst
+        file: src/_data/datumi.json
+        fields:
+          - label: Pomembnejši datumi (prva stran)
+            name: prazniki
+            widget: list
+            hint: Pretekli datumi se na strani skrijejo sami.
+            summary: "{{fields.datum}} – {{fields.opis}}"
+            fields:
+              - { label: Datum, name: datum, widget: datetime, time_format: false, format: YYYY-MM-DD }
+              - { label: Opis, name: opis, widget: string }
+          - label: Termini tečaja priprave na krst
+            name: krst
+            widget: list
+            hint: "Datum = zadnji dan tečaja. Po tem dnevu se termin skrije."
+            summary: "{{fields.opis}}"
+            fields:
+              - { label: Zadnji dan tečaja, name: datum, widget: datetime, time_format: false, format: YYYY-MM-DD }
+              - { label: Opis (npr. v soboto 17. in 24. oktobra 2026 ob 16.00), name: opis, widget: string }
+
+      - name: bralci
+        label: Bralci beril
+        file: src/_data/bralci.json
+        fields:
+          - label: Nedelje
+            name: nedelje
+            widget: list
+            hint: Pretekle nedelje se na strani skrijejo same.
+            summary: "{{fields.datum}}: {{fields.zjutraj}} / {{fields.zvecer}}"
+            fields:
+              - { label: Nedelja, name: datum, widget: datetime, time_format: false, format: YYYY-MM-DD }
+              - { label: Zjutraj, name: zjutraj, widget: string, hint: "Imena, ločena z vejico" }
+              - { label: Zvečer, name: zvecer, widget: string }
+
+      - name: urnik
+        label: Urnik maš in verouka
+        file: src/_data/urnik.json
+        fields:
+          - label: Maše – Sežana
+            name: mase_sezana
+            widget: list
+            summary: "{{fields.dan}}: {{fields.dopoldne}} {{fields.popoldne}}"
+            hint: Zadnja vrstica (nedelja) se prikaže tudi na prvi strani.
+            fields: &mase
+              - { label: Dan, name: dan, widget: string }
+              - { label: Dopoldne, name: dopoldne, widget: string, required: false }
+              - { label: Popoldne, name: popoldne, widget: string, required: false }
+          - label: Maše – Povir
+            name: mase_povir
+            widget: list
+            summary: "{{fields.dan}}: {{fields.dopoldne}} {{fields.popoldne}}"
+            fields: *mase
+          - { label: Šolsko leto verouka, name: verouk_leto, widget: string }
+          - label: Verouk – Sežana
+            name: verouk_sezana
+            widget: list
+            summary: "{{fields.razred}}: {{fields.dan}} {{fields.ura}}"
+            fields: &verouk
+              - { label: Razred, name: razred, widget: string }
+              - { label: Dan, name: dan, widget: string }
+              - { label: Ura, name: ura, widget: string }
+          - label: Verouk – Povir
+            name: verouk_povir
+            widget: list
+            summary: "{{fields.razred}}: {{fields.dan}} {{fields.ura}}"
+            fields: *verouk
+
+      - name: site
+        label: Kontakt in osnovni podatki
+        file: src/_data/site.json
+        fields:
+          - { label: Uradne ure župnijske pisarne, name: uradne_ure, widget: text, required: false, hint: "Vsaka vrstica posebej, npr. »Ponedeljek 9.00–11.00«. Če je prazno, piše »Po dogovoru«." }
+          - { label: E-mail župnije, name: email, widget: string, required: false, hint: Če je prazno, se ne prikaže. }
+          - { label: Telefon, name: telefon, widget: string }
+          - { label: GSM župnika, name: gsm, widget: string, required: false }
+          - { label: Župnik, name: zupnik, widget: string }
+          - { label: TRR za darove, name: trr, widget: string, required: false }
+          - { label: Ulica, name: ulica, widget: string }
+          - { label: Pošta, name: posta, widget: string }
+          - { label: "Tehnično – telefon za klic (+386…)", name: telefon_link, widget: string, hint: "Ob spremembi telefona popravi tudi to: brez presledkov, z +386 in brez prve ničle." }
+          - { label: "Tehnično – GSM za klic (+386…)", name: gsm_link, widget: string, required: false }
+          - { label: "Tehnično – ime strani", name: naslov, widget: string }
+          - { label: "Tehnično – podnaslov v glavi", name: podnaslov, widget: string }
+          - { label: "Tehnično – domena", name: url, widget: string, hint: "Brez / na koncu, npr. https://zupnija-sezana.rkc.si" }
+          - { label: "Tehnično – urednik strani", name: urednik, widget: string }
+          - { label: "Tehnično – povezava urednika", name: urednik_link, widget: string }
+
+  # ------------------------------------------------------------------
+  - name: novice
+    label: Novice
+    label_singular: Novica
+    icon: newspaper
+    folder: src/novice
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    sortable_fields:
+      fields: [date, title]
+      default: { field: date, direction: descending }
+    fields: &clanek
+      - { label: Naslov, name: title, widget: string }
+      - { label: Datum, name: date, widget: datetime, time_format: false, format: YYYY-MM-DD, hint: Novejše novice so višje na strani. }
+      - { label: Objavljeno, name: objavljeno, widget: boolean, default: true, required: false, hint: Izklopi, da se novica skrije, ne da bi jo izbrisal. }
+      - { label: Manjša slika ob naslovu, name: slika, widget: image, required: false }
+      - { label: Besedilo, name: body, widget: markdown }
+      - label: Galerija slik
+        name: galerija
+        widget: list
+        required: false
+        field: { label: Slika, name: slika, widget: image }
+
+  - name: reportaze
+    label: Reportaže
+    label_singular: Reportaža
+    icon: photo_library
+    folder: src/reportaze
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    sortable_fields:
+      fields: [date, title]
+      default: { field: date, direction: descending }
+    fields: *clanek
+
+  # ------------------------------------------------------------------
+  - name: strani
+    label: Strani
+    icon: article
+    files:
+      - name: zakramenti
+        label: Zakramenti
+        file: src/zakramenti.md
+        fields:
+          - { label: Postavitev, name: layout, widget: hidden, default: stran.njk }
+          - { label: Naslov, name: title, widget: string }
+          - { label: Opis za Google, name: description, widget: string }
+          - { label: Naslov strani, name: permalink, widget: hidden, default: /zakramenti/ }
+          - { label: Besedilo, name: body, widget: markdown, hint: Vsak zakrament ima svoj podnaslov (Naslov 2). }

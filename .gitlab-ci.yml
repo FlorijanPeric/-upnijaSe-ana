@@ -1,0 +1,12 @@
+# GitLab Pages: zgradi stran v public/ in jo objavi.
+image: node:22-alpine
+
+pages:
+  script:
+    - npm ci
+    - npm run build
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH

@@ -1,0 +1,149 @@
+---
+layout: base.njk
+---
+{#- ---------- Slike iz župnije ---------- #}
+{%- if galerija.slike.length %}
+<section class="slider" aria-label="Slike iz župnije" data-uredi="podatki/entries/galerija">
+  <div class="slider-track">
+    {%- for s in galerija.slike %}
+    <figure class="slide">
+      <img src="{{ s.slika }}" alt="{{ s.opis }}"{% if not loop.first %} loading="lazy"{% endif %}>
+      {%- if s.opis %}<figcaption>{{ s.opis }}</figcaption>{% endif %}
+    </figure>
+    {%- endfor %}
+  </div>
+  {%- if galerija.slike.length > 1 %}
+  <div class="slider-dots">
+    {%- for s in galerija.slike %}<button type="button" aria-label="Slika {{ loop.index }}"></button>{% endfor %}
+  </div>
+  {%- endif %}
+</section>
+{%- endif %}
+
+{#- ---------- Danes: maše in dogodki (izračuna brskalnik iz urnika) ---------- #}
+<p class="danes-vrstica" id="danes-vrstica" hidden></p>
+<script type="application/json" id="danes-podatki">{{ { sezana: urnik.mase_sezana, povir: urnik.mase_povir, datumi: datumi.prazniki } | jsonVarno | safe }}</script>
+
+{#- ---------- Tedenska oznanila ---------- #}
+<section id="oznanila" class="section">
+  <h2 class="section-title" data-uredi="oznanila/new" data-uredi-napis="+ Nova oznanila">Tedenska oznanila</h2>
+
+  {%- set ta = collections.oznanila[0] %}
+  {%- if ta %}
+  <article class="ta-teden">
+    <p class="oznaka">Ta teden · nedelja, {{ ta.data.datum | datum }}</p>
+    <h3>{{ ta | naslovOznanil }}</h3>
+    {%- if ta.content | striptags | trim %}
+    <div class="besedilo">{{ ta.content | safe }}</div>
+    {%- endif %}
+    {%- if ta.data.pdf %}
+    <a class="btn" href="{{ ta | pdfUrl }}" target="_blank" rel="noopener">Odpri oznanila (PDF)</a>
+    {%- endif %}
+  </article>
+
+  {%- set prejsnja = collections.oznanila.slice(1, 3) %}
+  {%- if prejsnja.length %}
+  <div class="prejsnja">
+    {%- for o in prejsnja %}
+    <a class="prejsnje" href="{% if o.data.pdf %}{{ o | pdfUrl }}{% else %}/oznanila/{% endif %}"{% if o.data.pdf %} target="_blank" rel="noopener"{% endif %}>
+      <span class="oznaka">{% if loop.first %}Prejšnji teden{% else %}Pred dvema tednoma{% endif %}</span>
+      <strong>{{ o | naslovOznanil }}</strong>
+      <span class="muted">nedelja, {{ o.data.datum | datum }}</span>
+    </a>
+    {%- endfor %}
+  </div>
+  {%- endif %}
+  <p><a href="/oznanila/">Arhiv vseh oznanil &rarr;</a></p>
+  {%- else %}
+  <p>Oznanila bodo kmalu objavljena.</p>
+  {%- endif %}
+</section>
+
+{#- ---------- Praznični razpored (npr. Božič) – viden samo med "od" in "do" ---------- #}
+{%- if praznicni.naslov %}
+<section id="prazniki" class="section praznicni" data-od="{{ praznicni.od | iso }}" data-do="{{ praznicni.do | iso }}" data-uredi="podatki/entries/praznicni">
+  <h2>{{ praznicni.naslov }}</h2>
+  {%- if praznicni.uvod %}<p>{{ praznicni.uvod }}</p>{% endif %}
+  {%- if praznicni.mase.length %}
+  <table class="kratko">
+    {%- for m in praznicni.mase %}
+    <tr><td>{{ m.dan }}</td><td>{{ m.ure }}</td></tr>
+    {%- endfor %}
+  </table>
+  {%- else %}
+  <p class="muted">Razpored svetih maš za praznike bo objavljen v oznanilih in na tem mestu.</p>
+  {%- endif %}
+</section>
+{%- endif %}
+
+{#- ---------- Maše in datumi ---------- #}
+<section id="mase" class="section two-col">
+  <div class="card" data-uredi="podatki/entries/urnik">
+    <h2>Svete maše</h2>
+    {%- macro kratko(rows) %}
+    <table class="kratko">
+      {%- for r in rows %}
+      <tr><td>{{ r.dan }}</td><td>{{ r.dopoldne }}{% if r.dopoldne and r.popoldne %}, {% endif %}{{ r.popoldne }}</td></tr>
+      {%- endfor %}
+    </table>
+    {%- endmacro %}
+    <h3>Sežana &ndash; sv. Martin</h3>
+    {{ kratko(urnik.mase_sezana) }}
+    <h3><a href="/povir/">Povir &ndash; sv. Peter</a></h3>
+    {{ kratko(urnik.mase_povir) }}
+    <p class="muted">Spremembe so objavljene v tedenskih oznanilih.</p>
+  </div>
+
+  <div class="card" data-uredi="podatki/entries/datumi">
+    <h2>Pomembnejši datumi</h2>
+    <ul class="dates" data-prazno="Trenutno ni objavljenih datumov. Glejte oznanila.">
+      {%- for p in datumi.prazniki %}
+      <li data-do="{{ p.datum | iso }}" data-kal="{{ p.opis }}"><span class="d">{{ p.datum | dan }}, {{ p.datum | datum }}</span><strong>{{ p.opis }}</strong></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+{#- ---------- Iz župnije (zadnje novice) ---------- #}
+{%- if collections.novice.length %}
+<section id="novice" class="section">
+  <h2 class="section-title" data-uredi="novice/new" data-uredi-napis="+ Nova novica">Iz župnije</h2>
+  <div class="novice-mreza">
+    {%- for c in collections.novice.slice(0, 3) %}
+    {%- set slika = c.data.slika or (c.data.galerija[0] if c.data.galerija) %}
+    <a class="novica" href="/novice/#{{ c | vnos }}">
+      {%- if slika %}<img src="{{ slika }}" alt="" loading="lazy">{% endif %}
+      <strong>{{ c.data.title }}</strong>
+      <span>{{ c.content | izvlecek }}</span>
+    </a>
+    {%- endfor %}
+  </div>
+  <p><a href="/novice/">Vse novice &rarr;</a></p>
+</section>
+{%- endif %}
+
+{#- ---------- Kontakt ---------- #}
+<section id="kontakt" class="section two-col" data-uredi="podatki/entries/site">
+  <div>
+    <h2>Kontakt</h2>
+    <p><strong>{{ site.naslov }}</strong><br>
+    {{ site.ulica }}, {{ site.posta }}</p>
+    <p>Telefon: <a href="tel:{{ site.telefon_link }}">{{ site.telefon }}</a>
+    {%- if site.gsm %}<br>Župnik (GSM): <a href="tel:{{ site.gsm_link }}">{{ site.gsm }}</a>{% endif %}
+    {%- if site.email %}<br>E-pošta: <a href="mailto:{{ site.email }}">{{ site.email }}</a>{% endif %}</p>
+    <p>Župnik: {{ site.zupnik }}</p>
+    {%- if site.trr %}<p class="muted">Dar za župnijo: TRR {{ site.trr }}</p>{% endif %}
+  </div>
+  <div>
+    <h2>Župnijska pisarna</h2>
+    {%- if site.uradne_ure %}
+    <p>{{ site.uradne_ure | nl2br | safe }}</p>
+    {%- else %}
+    <p>Po dogovoru &ndash; pokličite na <a href="tel:{{ site.telefon_link }}">{{ site.telefon }}</a>.</p>
+    {%- endif %}
+    {%- if site.gsm %}
+    <p>Nujne zadeve (bolniki, pogrebi): <a href="tel:{{ site.gsm_link }}">{{ site.gsm }}</a></p>
+    {%- endif %}
+    <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Sejmi%C5%A1ka+1%2C+6210+Se%C5%BEana" target="_blank" rel="noopener">Pokaži na zemljevidu &rarr;</a></p>
+  </div>
+</section>

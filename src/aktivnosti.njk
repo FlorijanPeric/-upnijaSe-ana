@@ -1,0 +1,89 @@
+---
+layout: base.njk
+title: Aktivnosti
+description: Urnik maš, verouk, priprava na krst in zakon, bralci beril – Župnija Sežana.
+---
+{%- macro mase(rows) %}
+<table>
+  <tr><th>Dan</th><th>Dopoldne</th><th>Popoldne</th></tr>
+  {%- for r in rows %}
+  <tr><td>{{ r.dan }}</td><td>{{ r.dopoldne }}</td><td>{{ r.popoldne }}</td></tr>
+  {%- endfor %}
+</table>
+{%- endmacro %}
+{%- macro verouk(rows) %}
+<table>
+  <tr><th>Razred</th><th>Dan</th><th>Ura</th></tr>
+  {%- for r in rows %}
+  <tr><td>{{ r.razred }}</td><td>{{ r.dan }}</td><td>{{ r.ura }}</td></tr>
+  {%- endfor %}
+</table>
+{%- endmacro %}
+
+<h1 class="page-title">Aktivnosti</h1>
+
+<article id="urnik-mas" data-uredi="podatki/entries/urnik">
+  <h2>Urnik maš</h2>
+  <div class="two-col">
+    <div><h3>Sežana &ndash; cerkev sv.&nbsp;Martina</h3>{{ mase(urnik.mase_sezana) }}</div>
+    <div><h3>Povir &ndash; cerkev sv.&nbsp;Petra</h3>{{ mase(urnik.mase_povir) }}</div>
+  </div>
+  <p class="muted">Za podrobnejši razpored maš v Sežani, Povirju, Šmarjah in Merčah glejte <a href="/oznanila.pdf" target="_blank" rel="noopener">oznanila</a>.</p>
+</article>
+
+<article id="verouk" data-uredi="podatki/entries/urnik">
+  <h2>Urnik verouka za šolsko leto {{ urnik.verouk_leto }}</h2>
+  <div class="two-col">
+    <div><h3>Sežana</h3>{{ verouk(urnik.verouk_sezana) }}</div>
+    <div><h3>Povir</h3>{{ verouk(urnik.verouk_povir) }}</div>
+  </div>
+  <p class="muted">Če otrok zaradi utemeljenih razlogov ne more priti k verouku, odsotnost pravočasno sporočite na župnišče.</p>
+</article>
+
+<article id="krst" data-uredi="podatki/entries/datumi">
+  <h2>Priprava na krst otroka</h2>
+  <p>Priprava na krst otroka je sestavljena iz treh srečanj.
+  Za prvo srečanje se dogovorite individualno z domačim župnikom.
+  Drugo in tretje srečanje pa je organizirano v obliki tečaja v župniji Sežana, v naslednjih terminih:</p>
+  <ul data-prazno="Novi termini bodo objavljeni v oznanilih.">
+    {%- for k in datumi.krst %}
+    <li data-do="{{ k.datum | iso }}">{{ k.opis }}</li>
+    {%- endfor %}
+  </ul>
+</article>
+
+<article id="berila" data-uredi="podatki/entries/bralci">
+  <h2>Bralci beril pri nedeljski maši</h2>
+  <div class="readers" data-prazno="Seznam bo kmalu objavljen.">
+    {%- for b in bralci.nedelje %}
+    <div data-do="{{ b.datum | iso }}">
+      <strong>nedelja, {{ b.datum | datum }}</strong>
+      <div>zjutraj: {{ b.zjutraj }}</div>
+      <div>zvečer: {{ b.zvecer }}</div>
+    </div>
+    {%- endfor %}
+  </div>
+  <p class="muted">Današnje berilo si lahko preberete na spletni strani
+  <a href="https://hozana.si/" target="_blank" rel="noopener">Hozana.si &ndash; Božja beseda</a>.</p>
+</article>
+
+<article>
+  <h2>Priprava na zakon preko interneta</h2>
+  <p>Zaročenci &ndash; ali veste, da se lahko vključite v pripravo na zakon preko interneta?
+  Vabimo vas, da si ogledate, kako poteka
+  <a href="https://www.iskreni.net/programi/e-priprava-na-zakon/" target="_blank" rel="noopener">e-priprava na zakon</a>,
+  ki jo organizira družinski spletni portal <a href="https://iskreni.net/" target="_blank" rel="noopener">iskreni.net</a>.</p>
+</article>
+
+<article>
+  <h2>Slomškovo bralno priznanje</h2>
+  <p>Ali si navdušen nad napetimi pustolovščinami knjižnih junakov? Prijavi se za Slomškovo bralno priznanje!
+  Vodi ga katehistinja gospa Lilijana Čigon. Še danes se oglasi pri njej in začni z branjem zanimivih knjig.</p>
+</article>
+
+<article>
+  <h2>Oratorij za otroke</h2>
+  <p>Župnija Sežana že dolgo vrsto let organizira poletni Oratorij za otroke.
+  Oratorij poteka vsako poletje v Povirju, ob cerkvi svetega Petra.</p>
+  <p><a href="/reportaze/#oratorij">Poglejte si slike z oratorijev iz preteklih let &rarr;</a></p>
+</article>

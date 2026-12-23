@@ -1,0 +1,9 @@
+{
+  "slike": [
+    { "slika": "/img/galerija/cerkev-sv-martina.jpg", "opis": "Pred župnijsko cerkvijo sv. Martina na Martinovo nedeljo" },
+    { "slika": "/img/galerija/martinova-nedelja.jpg", "opis": "Martinova nedelja 2026" },
+    { "slika": "/img/galerija/oltar.jpg", "opis": "Župnijska cerkev sv. Martina v Sežani" },
+    { "slika": "/img/galerija/pastoralni-dom.jpg", "opis": "Blagoslov temeljnega kamna pastoralnega doma" },
+    { "slika": "/img/galerija/oratorij.jpg", "opis": "Oratorij v Povirju" }
+  ]
+}

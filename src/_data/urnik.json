@@ -1,0 +1,32 @@
+{
+  "mase_sezana": [
+    { "dan": "ponedeljek", "dopoldne": "8.00", "popoldne": "" },
+    { "dan": "torek", "dopoldne": "", "popoldne": "18.30" },
+    { "dan": "sreda", "dopoldne": "8.00", "popoldne": "" },
+    { "dan": "četrtek", "dopoldne": "", "popoldne": "18.30" },
+    { "dan": "petek", "dopoldne": "", "popoldne": "18.30" },
+    { "dan": "sobota", "dopoldne": "", "popoldne": "18.30" },
+    { "dan": "nedelja / praznik", "dopoldne": "10.30", "popoldne": "18.30" }
+  ],
+  "mase_povir": [
+    { "dan": "petek", "dopoldne": "", "popoldne": "17.00 ali 19.30" },
+    { "dan": "nedelja / praznik", "dopoldne": "9.00", "popoldne": "" }
+  ],
+  "verouk_leto": "2026/27",
+  "verouk_sezana": [
+    { "razred": "1. razred", "dan": "sreda", "ura": "16.30" },
+    { "razred": "2. razred", "dan": "sreda", "ura": "15.45" },
+    { "razred": "3. razred", "dan": "sreda", "ura": "15.00" },
+    { "razred": "4. razred", "dan": "četrtek", "ura": "15.00" },
+    { "razred": "5. razred", "dan": "četrtek", "ura": "15.00" },
+    { "razred": "6. razred", "dan": "sreda", "ura": "14.00" },
+    { "razred": "7. razred", "dan": "sreda", "ura": "14.00" },
+    { "razred": "8. razred", "dan": "četrtek", "ura": "14.00" },
+    { "razred": "9. razred", "dan": "četrtek", "ura": "14.00" }
+  ],
+  "verouk_povir": [
+    { "razred": "1.–3. razred", "dan": "petek", "ura": "16.45" },
+    { "razred": "4.–6. razred", "dan": "petek", "ura": "15.00" },
+    { "razred": "7.–9. razred", "dan": "petek", "ura": "16.00" }
+  ]
+}

@@ -1,0 +1,12 @@
+---
+layout: base.njk
+title: Novice
+description: Novice iz župnije Sežana.
+permalink: /novice/
+---
+<h1 class="page-title" data-uredi="novice/new" data-uredi-napis="+ Nova novica">Novice</h1>
+
+{% set zbirka = "novice" %}
+{% for c in collections.novice %}{% include "clanek.njk" %}{% endfor %}
+
+<p>Starejši dogodki so zbrani v <a href="/reportaze/">reportažah</a>.</p>

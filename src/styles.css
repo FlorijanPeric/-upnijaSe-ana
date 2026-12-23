@@ -1,0 +1,408 @@
+:root {
+  --bg: #faf7f2;
+  --surface: #ffffff;
+  --ink: #2a2522;
+  --muted: #6b625b;
+  --line: #e6dfd5;
+  --accent: #7a1f2b;
+  --accent-ink: #ffffff;
+  --accent-soft: #f4e9e6;
+  --radius: 10px;
+  --wrap: 960px;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+img { max-width: 100%; height: auto; }
+
+a { color: var(--accent); }
+a:hover { text-decoration-thickness: 2px; }
+
+h1, h2, h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.25;
+  font-weight: normal;
+}
+h2 { font-size: 1.6rem; margin: 0 0 .6rem; }
+h3 { font-size: 1.2rem; margin: 1.5rem 0 .4rem; }
+
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 16px; }
+
+/* ---------- Glava ---------- */
+.site-header {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.site-header .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+.brand { color: inherit; text-decoration: none; }
+.brand strong {
+  display: block;
+  font-family: Georgia, serif;
+  font-weight: normal;
+  font-size: 1.5rem;
+}
+.brand span { font-size: .9rem; opacity: .85; }
+
+.nav { display: flex; flex-wrap: wrap; gap: 4px; }
+.nav a {
+  color: inherit;
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+.nav a:hover { background: rgba(255,255,255,.15); }
+.nav a[aria-current="page"] { background: #fff; color: var(--accent); }
+
+/* ---------- Vsebina ---------- */
+main { padding: 28px 0 40px; }
+
+.page-title { margin: 0 0 20px; font-size: 2rem; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+}
+.card h2 { font-size: 1.25rem; margin-bottom: .5rem; }
+.card p { margin: .3rem 0; }
+.card.highlight { background: var(--accent-soft); border-color: #e3cfc9; }
+
+.btn {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--accent-ink);
+  text-decoration: none;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-weight: 600;
+  margin-top: 8px;
+}
+.btn:hover { filter: brightness(1.1); }
+
+.muted { color: var(--muted); font-size: .92rem; }
+
+.dates { list-style: none; padding: 0; margin: 0; }
+.dates li { padding: 6px 0; border-bottom: 1px solid var(--line); }
+.dates li:last-child { border-bottom: 0; }
+.dates .d { display: block; font-size: .85rem; color: var(--muted); }
+
+article {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  margin-bottom: 20px;
+}
+article::after { content: ""; display: block; clear: both; }
+article p:first-of-type { margin-top: 0; }
+.float-right { float: right; margin: 0 0 10px 16px; max-width: 40%; }
+.float-left { float: left; margin: 0 16px 10px 0; max-width: 40%; }
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+.gallery img { width: 100%; border-radius: 6px; display: block; }
+
+
+table { border-collapse: collapse; width: 100%; margin: 8px 0 16px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+th { font-weight: 600; color: var(--muted); font-size: .9rem; }
+
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0 28px;
+}
+
+.readers { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+.readers div { background: var(--bg); border-radius: 8px; padding: 10px 12px; font-size: .95rem; }
+
+.links { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; }
+.links a {
+  display: inline-block;
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  text-decoration: none;
+}
+
+/* ---------- Noga ---------- */
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 24px 0 32px;
+  color: var(--muted);
+  font-size: .9rem;
+}
+.site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+@media (max-width: 600px) {
+  .section-title { font-size: 1.5rem; }
+  .ta-teden, #kontakt { padding: 18px 16px; }
+  body { font-size: 16px; }
+  .page-title { font-size: 1.6rem; }
+  article { padding: 18px 16px; }
+  .float-right, .float-left { float: none; display: block; margin: 0 auto 12px; max-width: 60%; }
+}
+
+@media print {
+  .site-header { background: none; color: var(--ink); }
+  .nav, .btn { display: none; }
+  article, .card { border: 0; padding: 0; }
+}
+
+blockquote {
+  margin: .5rem 0 .5rem 1.5rem;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 1.3rem;
+}
+blockquote p { margin: 0; }
+
+/* ---------- Prva stran ---------- */
+html { scroll-behavior: smooth; }
+.section { margin: 0 0 40px; scroll-margin-top: 16px; }
+.section-title { font-size: 1.9rem; margin-bottom: 14px; }
+
+/* Slike iz župnije */
+.slider { position: relative; margin: 0 0 32px; border-radius: var(--radius); overflow: hidden; background: var(--line); }
+.slider-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.slider-track::-webkit-scrollbar { display: none; }
+.slide { flex: 0 0 100%; margin: 0; scroll-snap-align: start; position: relative; }
+.slide img { display: block; width: 100%; height: clamp(220px, 42vw, 420px); object-fit: cover; }
+.slide figcaption {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  padding: 28px 18px 12px;
+  color: #fff; font-size: .95rem;
+  background: linear-gradient(transparent, rgba(0,0,0,.6));
+}
+.slider-dots { position: absolute; right: 14px; bottom: 12px; display: flex; gap: 6px; }
+.slider-dots button {
+  width: 10px; height: 10px; padding: 0; border: 0; border-radius: 50%;
+  background: rgba(255,255,255,.55); cursor: pointer;
+}
+.slider-dots button[aria-current="true"] { background: #fff; }
+
+/* Oznanila: ta teden + prejšnja dva */
+.ta-teden {
+  background: var(--accent-soft);
+  border: 2px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  margin-bottom: 14px;
+}
+.ta-teden h3 { font-size: 1.6rem; margin: .2rem 0 .6rem; }
+.ta-teden .besedilo { margin-bottom: 8px; }
+.oznaka {
+  display: block;
+  margin: 0;
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.prejsnja {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.prejsnje {
+  display: flex; flex-direction: column; gap: 2px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  color: inherit; text-decoration: none;
+}
+.prejsnje:hover { border-color: var(--accent); }
+.prejsnje .oznaka { color: var(--muted); }
+
+table.kratko { margin: 0 0 6px; }
+table.kratko td { padding: 4px 0; }
+table.kratko td:last-child { text-align: right; font-weight: 600; }
+.card h3 { margin-top: 1rem; font-size: 1.05rem; }
+
+/* Iz župnije */
+.novice-mreza {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-bottom: 10px;
+}
+.novica {
+  display: flex; flex-direction: column; gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  color: inherit; text-decoration: none;
+  padding-bottom: 14px;
+}
+.novica:hover { border-color: var(--accent); }
+.novica img { width: 100%; height: 160px; object-fit: cover; }
+.novica strong, .novica span { padding: 0 16px; }
+.novica strong { font-family: Georgia, serif; font-weight: normal; font-size: 1.15rem; color: var(--accent); margin-top: 10px; }
+.novica:has(img) strong { margin-top: 4px; }
+.novica span { color: var(--muted); font-size: .92rem; }
+
+#kontakt { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; }
+
+details { margin-top: 6px; }
+summary { cursor: pointer; color: var(--accent); font-size: .92rem; }
+
+/* ---------- Arhiv oznanil ---------- */
+.dates a { text-decoration: none; color: inherit; }
+.dates a strong { color: var(--accent); }
+.dates a:hover strong { text-decoration: underline; }
+.badge {
+  display: inline-block;
+  font-size: .75rem;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 999px;
+  padding: 1px 8px;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+/* ---------- Urejanje (vidno samo prijavljenim) ---------- */
+.uredljivo { position: relative; }
+.uredljivo { outline: 1px dashed transparent; outline-offset: 4px; }
+.uredljivo:hover { outline-color: var(--accent); }
+.uredljivo > .uredi { position: absolute; top: 8px; right: 8px; }
+h1.uredljivo > .uredi { top: 50%; transform: translateY(-50%); right: 0; }
+a.uredi {
+  font: 600 .8rem/1 system-ui, sans-serif;
+  background: var(--accent);
+  color: #fff;
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+a.uredi:hover { filter: brightness(1.15); }
+.admin-vrstica {
+  position: fixed;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  max-width: calc(100% - 24px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 8px 14px;
+  box-shadow: 0 4px 20px rgba(0,0,0,.15);
+  font-size: .9rem;
+}
+.admin-vrstica .muted { font-size: .8rem; }
+body.admin { padding-bottom: 90px; }
+@media print { .uredi, .admin-vrstica { display: none !important; } }
+#mase { align-items: start; gap: 16px 20px; }
+
+/* ---------- Obvestilo (vrstica na vrhu) ---------- */
+.obvestilo { background: #f6e7b8; color: #3d3200; font-size: .95rem; }
+.obvestilo .wrap { padding-top: 8px; padding-bottom: 8px; }
+.obvestilo a { color: inherit; font-weight: 600; }
+
+/* ---------- Praznični razpored ---------- */
+.praznicni {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 5px solid #b8860b;
+  border-radius: var(--radius);
+  padding: 18px 22px;
+}
+.praznicni h2 { margin-bottom: .3rem; }
+.praznicni p { margin: .3rem 0; }
+
+/* ---------- V koledar ---------- */
+.dates li { position: relative; }
+.v-koledar {
+  margin-top: 4px;
+  font: 600 .75rem/1 system-ui, sans-serif;
+  color: var(--accent);
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+.v-koledar:hover { border-color: var(--accent); }
+
+/* ---------- Iskanje ---------- */
+.nav-iskanje { display: inline-flex; align-items: center; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.iskalnik input {
+  width: 100%;
+  font: inherit;
+  font-size: 1.1rem;
+  padding: 12px 16px;
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+}
+.iskalnik input:focus { outline: none; border-color: var(--accent); }
+.zadetki { list-style: none; padding: 0; margin: 16px 0 0; }
+.zadetki li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.zadetki a { font-family: Georgia, serif; font-size: 1.15rem; }
+.zadetki p { margin: 4px 0 0; }
+mark { background: #f6e7b8; color: inherit; padding: 0 1px; border-radius: 2px; }
+
+/* ---------- Urejljive strani (npr. Zakramenti) ---------- */
+.stran { max-width: 760px; }
+.stran h2 { font-size: 1.4rem; margin: 1.8rem 0 .4rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }
+.stran ul { padding-left: 1.2rem; }
+.stran li { margin: .3rem 0; }
+@media print { .obvestilo, .v-koledar, .nav-iskanje { display: none !important; } }
+
+/* ---------- Danes ---------- */
+.danes-vrstica {
+  margin: -16px 0 28px;
+  padding: 10px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-size: .98rem;
+}
+.danes-vrstica strong { color: var(--accent); }

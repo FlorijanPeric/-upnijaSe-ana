@@ -1,0 +1,15 @@
+{#- En članek (novica ali reportaža). Pričakuje spremenljivko "c". -#}
+<article id="{{ c.data.sidro or (c | vnos) }}" data-uredi="{{ zbirka }}/entries/{{ c | vnos }}">
+  {%- if c.data.slika %}
+  <img class="float-right" src="{{ c.data.slika }}" alt="{{ c.data.title }}" style="width:180px">
+  {%- endif %}
+  <h2>{{ c.data.title }}</h2>
+  {{ c.content | safe }}
+  {%- if c.data.galerija and c.data.galerija.length %}
+  <div class="gallery">
+    {%- for s in c.data.galerija %}
+    <img src="{{ s }}" alt="{{ c.data.title }}" loading="lazy">
+    {%- endfor %}
+  </div>
+  {%- endif %}
+</article>
