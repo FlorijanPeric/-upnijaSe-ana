@@ -1,0 +1,57 @@
+---
+layout: base.njk
+---
+{% include "ikone.njk" %}
+{%- from "dogodki-makri.njk" import ikona, dogodek %}
+{%- set novejsa = collections.oznanila | getPreviousCollectionItem(page) %}
+{%- set starejsa = collections.oznanila | getNextCollectionItem(page) %}
+{%- set jeZadnja = collections.oznanila[0].url == page.url %}
+<nav class="drobtine" aria-label="Pot"><a href="/">Domov</a> › <a href="/oznanila/">Oznanila</a></nav>
+
+<header class="oznanila-glava">
+  <p class="oznaka">{% if jeZadnja %}Ta teden · {% endif %}nedelja, {{ datum | datum }}</p>
+  <h1>{{ title }}</h1>
+  {%- if pdf %}
+  <p class="gumbi">
+    <a class="btn btn-velik" href="{{ page.url }}{{ pdf | urlencode }}" download>{{ ikona("knjiga") }} Prenesi PDF</a>
+    <a class="btn btn-obroba-temna" href="{{ page.url }}{{ pdf | urlencode }}" target="_blank" rel="noopener">Odpri v novem oknu</a>
+  </p>
+  {%- endif %}
+</header>
+
+{%- set dogodkiTedna = dogodki | pripraviDogodke %}
+{%- if dogodkiTedna.length %}
+<section class="section">
+  <h2>Dogodki</h2>
+  <ul class="dogodki dogodki-tedna">
+    {%- for d in dogodkiTedna %}{{ dogodek(d) }}{% endfor %}
+  </ul>
+</section>
+{%- endif %}
+
+{%- if content | striptags | trim %}
+<article class="besedilo-oznanil">{{ content | safe }}</article>
+{%- endif %}
+
+{%- if pdf %}
+<section class="section" aria-label="Oznanila (PDF)">
+  <div class="pdf-pregled" data-pdf="{{ page.url }}{{ pdf | urlencode }}">
+    <p class="pdf-nalaganje">Nalagam oznanila … Če se ne prikažejo, jih <a href="{{ page.url }}{{ pdf | urlencode }}" target="_blank" rel="noopener">odprite tukaj</a>.</p>
+  </div>
+</section>
+{%- endif %}
+
+{%- if besediloPdf %}
+<details class="besedilo-pdf">
+  <summary>Besedilo oznanil (za branje na telefonu in bralnike zaslona)</summary>
+  <div>
+    {%- for o in besediloPdf | odstavki %}<p>{{ o }}</p>{% endfor %}
+  </div>
+</details>
+{%- endif %}
+
+<nav class="listanje" aria-label="Druga oznanila">
+  {%- if starejsa %}<a class="prejsnje" href="{{ starejsa.url }}"><span class="oznaka">← Prejšnji teden</span><strong>{{ starejsa | naslovOznanil }}</strong></a>{% else %}<span></span>{% endif %}
+  {%- if novejsa %}<a class="prejsnje desno" href="{{ novejsa.url }}"><span class="oznaka">Naslednji teden →</span><strong>{{ novejsa | naslovOznanil }}</strong></a>{% endif %}
+</nav>
+<p><a href="/oznanila/">Arhiv vseh oznanil &rarr;</a></p>

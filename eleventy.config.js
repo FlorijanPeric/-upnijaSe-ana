@@ -1,22 +1,11 @@
 import fs from "node:fs";
 import path from "node:path";
+import { toDate, naslov } from "./lib/oznanila.js";
 
 const DNEVI = ["nedelja", "ponedeljek", "torek", "sreda", "četrtek", "petek", "sobota"];
 
-function toDate(v) {
-  if (v instanceof Date) return v;
-  const [y, m, d] = String(v).slice(0, 10).split("-").map(Number);
-  return new Date(Date.UTC(y, m - 1, d));
-}
 
-// Številka tedna po ISO (ponedeljek–nedelja). Ujema se s številko »Veselega oznanila« (št. 48 = 29. 11. 2026).
-function teden(v) {
-  const d = toDate(v);
-  const t = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()));
-  t.setUTCDate(t.getUTCDate() + 4 - (t.getUTCDay() || 7));
-  return Math.ceil(((t - Date.UTC(t.getUTCFullYear(), 0, 1)) / 864e5 + 1) / 7);
-}
-const naslovOznanil = (o) => o.data.naslov || `Veselo oznanilo št. ${teden(o.data.datum)}`;
+const naslovOznanil = (o) => naslov(o.data);
 
 export default function (eleventyConfig) {
   eleventyConfig.addFilter("naslovOznanil", naslovOznanil);
@@ -28,6 +17,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/admin");
   eleventyConfig.addPassthroughCopy("src/styles.css");
   eleventyConfig.addPassthroughCopy("src/main.js");
+  eleventyConfig.addPassthroughCopy("src/vendor");
   for (const f of ["favicon.ico", "favicon.svg", "apple-touch-icon.png", "icon-512.png", "og-image.png"]) {
     eleventyConfig.addPassthroughCopy(`src/${f}`);
   }
@@ -60,6 +50,12 @@ export default function (eleventyConfig) {
     zadnjiPdf = sPdf ? path.join(path.dirname(sPdf.inputPath), path.basename(sPdf.data.pdf)) : null;
     return vsa;
   });
+  // Dogodek pripravi za makro (iso datumi)
+  const pripravi = (d) => ({ ...d, iso: toDate(d.datum).toISOString().slice(0, 10), isoDo: d.do ? toDate(d.do).toISOString().slice(0, 10) : null });
+  eleventyConfig.addFilter("pripraviDogodke", (list) => (list || []).filter((d) => d && d.datum && d.naslov).map(pripravi));
+  // Besedilo iz PDF-ja -> odstavki (prazne vrstice ločijo odstavke)
+  eleventyConfig.addFilter("odstavki", (t) => String(t || "").split(/\n{2,}|\n(?=[A-ZČŠŽ]{4,})/).map((p) => p.replace(/\s*\n\s*/g, " ").trim()).filter(Boolean));
+
   // Dogodki za prvo stran: iz vseh oznanil (polje "dogodki") in iz pomembnih datumov, po datumu.
   // Kateri so »ta teden« in kateri »napovedujemo«, odloči brskalnik glede na današnji dan (main.js).
   eleventyConfig.addCollection("dogodki", (api) => {
@@ -71,7 +67,7 @@ export default function (eleventyConfig) {
     for (const d of datumi) vsi.push({ datum: d.datum, naslov: d.opis, ikona: d.ikona, pomembno: d.pomembno, vir: "datumi" });
     return vsi
       .filter((d) => d.datum && d.naslov)
-      .map((d) => ({ ...d, iso: toDate(d.datum).toISOString().slice(0, 10), isoDo: d.do ? toDate(d.do).toISOString().slice(0, 10) : null }))
+      .map(pripravi)
       .sort((a, b) => (a.iso < b.iso ? -1 : a.iso > b.iso ? 1 : 0));
   });
   // Spominjamo se: slike z otroki samo s soglasjem staršev
@@ -139,11 +135,10 @@ export default function (eleventyConfig) {
         const zbirka = ip.includes("/novice/") ? "novice" : "reportaze";
         if (p.data.objavljeno === false) continue;
         const id = p.data.sidro || path.posix.basename(ip, ".md");
-        izid.push({ u: `/${zbirka}/#${id}`, n: p.data.title, v: zbirka === "novice" ? "Novica" : "Reportaža", b: golo(p.rawInput) });
+        izid.push({ u: p.url || `/${zbirka}/#${id}`, n: p.data.title, v: zbirka === "novice" ? "Novica" : "Reportaža", b: golo(p.rawInput) });
       } else if (ip.includes("/oznanila/")) {
         const n = `${naslovOznanil(p)} (${toDate(p.data.datum).toISOString().slice(0, 10).split("-").reverse().map(Number).join(". ")})`;
-        const u = p.data.pdf ? path.posix.dirname(ip).replace(/^(\.\/)?src/, "") + "/" + encodeURIComponent(path.posix.basename(p.data.pdf)) : "/oznanila/";
-        izid.push({ u, n, v: "Oznanila", b: golo(p.rawInput) });
+        izid.push({ u: p.url, n, v: "Oznanila", b: (golo(p.rawInput) + " " + (p.data.besediloPdf || "").replace(/\s+/g, " ")).trim().slice(0, 12000) });
       } else if (p.url && !["/", "/oznanila/"].includes(p.url) && p.outputPath && String(p.outputPath).endsWith(".html") && !p.data.eleventyExcludeFromCollections) {
         izid.push({ u: p.url, n: p.data.title || "Prva stran", v: "Stran", b: golo(p.rawInput).slice(0, 6000) });
       }

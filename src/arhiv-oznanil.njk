@@ -13,19 +13,11 @@ permalink: /oznanila/
   <ul class="dates">
     {%- for o in leto[1] %}
     <li>
-      {%- if o.data.pdf %}
-      <a href="{{ o | pdfUrl }}" target="_blank" rel="noopener">
+      <a href="{{ o.url }}">
         <span class="d">nedelja, {{ o.data.datum | datum }}</span>
-        <strong>{{ o | naslovOznanil }}</strong> <span class="muted">(PDF)</span>
+        <strong>{{ o | naslovOznanil }}</strong>
       </a>
-      {%- else %}
-      <span class="d">nedelja, {{ o.data.datum | datum }}</span>
-      <strong>{{ o | naslovOznanil }}</strong>
-      {%- endif %}
       {%- if o == zadnja %} <span class="badge">ta teden</span>{% endif %}
-      {%- if o.content | striptags | trim %}
-      <details><summary>Preberi besedilo</summary><div class="besedilo">{{ o.content | safe }}</div></details>
-      {%- endif %}
     </li>
     {%- endfor %}
   </ul>

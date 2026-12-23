@@ -1,17 +1,18 @@
 # Nastavitve urejevalnika (Sveltia CMS) – https://github.com/sveltia/sveltia-cms
 #
-# GOSTOVANJE ŠE NI DOLOČENO. Ko bo repo na GitLabu/GitHubu, izpolni "backend".
-# Do takrat deluje lokalno: npm start -> http://localhost:8080/admin/
+# Lokalno (brez prijave): npm start -> http://localhost:8080/admin/
 # -> "Work with Local Repository" (Chrome/Edge) -> izberi mapo ŽupnijaSežana.
 backend:
-  name: gitlab              # ali: github
-  repo: LASTNIK/zupnija-sezana
+  name: github
+  repo: FlorijanPeric/-upnijaSe-ana
   branch: main
-  # Za lasten GitLab strežnik (npr. gitplac.si) še:
-  # base_url: https://gitplac.si
-  # api_root: https://gitplac.si/api/v4
-  # auth_type: pkce
-  # app_id: <Application ID iz GitLab -> Settings -> Applications>
+  # PRIJAVA:
+  # - »Sign In Using Access Token«: urednik v GitHubu ustvari žeton (Settings → Developer settings →
+  #   Fine-grained tokens, dostop samo do tega repoja, pravica Contents: Read and write) in ga prilepi. Deluje takoj.
+  # - »Sign In with GitHub« (gumb, brez žetona): potrebuje majhen prijavni strežnik, npr. brezplačni
+  #   Cloudflare Worker »sveltia-cms-auth«; njegov naslov vpiši tu kot base_url.
+  # base_url: https://sveltia-cms-auth.<racun>.workers.dev
+  # Urejati lahko samo člani repoja (Collaborators). Vsaka »Objava« je commit v vejo main.
 
 media_folder: src/img/uploads
 public_folder: /img/uploads
@@ -140,7 +141,7 @@ collections:
 
       - name: galerija
         label: Slike iz župnije (prva stran)
-        file: src/_data/galerija.json
+        file: src/_data/naslovne.json
         fields:
           - label: Slike
             name: slike

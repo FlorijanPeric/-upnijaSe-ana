@@ -6,7 +6,16 @@ permalink: /novice/
 ---
 <h1 class="page-title" data-uredi="novice/new" data-uredi-napis="+ Nova novica">Novice</h1>
 
-{% set zbirka = "novice" %}
-{% for c in collections.novice %}{% include "clanek.njk" %}{% endfor %}
+<div class="novice-mreza novice-vse">
+  {%- for c in collections.novice %}
+  {%- set slika = c.data.slika or (c.data.galerija[0] if c.data.galerija) %}
+  <a class="novica" href="{{ c.url }}">
+    {%- if slika %}<img src="{{ slika }}" alt="" loading="lazy">{% endif %}
+    <span class="novica-datum">{{ c.date | datum }}</span>
+    <strong>{{ c.data.title }}</strong>
+    <span>{{ c.content | izvlecek }}</span>
+  </a>
+  {%- endfor %}
+</div>
 
 <p>Starejši dogodki so zbrani v <a href="/reportaze/">reportažah</a>.</p>

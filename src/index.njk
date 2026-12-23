@@ -2,35 +2,23 @@
 layout: base.njk
 ---
 {% include "ikone.njk" %}
-{%- macro ikona(ime) %}<svg class="ikona" aria-hidden="true"><use href="#i-{{ ime or 'koledar' }}"/></svg>{% endmacro %}
-{%- macro dogodek(d, velik) %}
-<li class="dogodek{% if d.pomembno %} pomembno{% endif %}{% if velik %} velik{% endif %}" data-od-dne="{{ d.iso }}" data-do-dne="{{ d.isoDo or d.iso }}"{% if d.pomembno %} data-pomembno{% endif %} data-kal="{{ d.naslov }}" data-do="{{ d.isoDo or d.iso }}">
-  <div class="dogodek-datum" aria-hidden="true"><span class="dan">{{ d.datum | danVMesecu }}</span><span class="mes">{{ d.datum | mesec }}</span></div>
-  <div class="dogodek-ikona">{{ ikona(d.ikona) }}</div>
-  <div class="dogodek-besedilo">
-    {%- if d.pomembno %}<span class="oznaka-pomembno">Pomembno</span>{% endif %}
-    <strong>{{ d.naslov }}</strong>
-    <span class="kdaj">{{ d.datum | dan }}, {{ d.datum | datum }}{% if d.isoDo and d.isoDo != d.iso %} – {{ d.do | dan }}, {{ d.do | datum }}{% endif %}{% if d.ura %} · ob {{ d.ura }}{% endif %}</span>
-    {%- if d.opis %}<span class="opis">{{ d.opis }}</span>{% endif %}
-  </div>
-</li>
-{%- endmacro %}
+{%- from "dogodki-makri.njk" import ikona, dogodek %}
 
 {#- ---------- Velika slika na vrhu (galerija) ---------- #}
 <section class="hero" aria-label="Župnija Sežana" data-uredi="podatki/entries/galerija">
-  {%- if galerija.slike.length %}
+  {%- if naslovne.slike.length %}
   <div class="slider">
     <div class="slider-track">
-      {%- for s in galerija.slike %}
+      {%- for s in naslovne.slike %}
       <figure class="slide">
         <img src="{{ s.slika }}" alt="{{ s.opis }}"{% if not loop.first %} loading="lazy"{% endif %}>
         {%- if s.opis %}<figcaption>{{ s.opis }}</figcaption>{% endif %}
       </figure>
       {%- endfor %}
     </div>
-    {%- if galerija.slike.length > 1 %}
+    {%- if naslovne.slike.length > 1 %}
     <div class="slider-dots">
-      {%- for s in galerija.slike %}<button type="button" aria-label="Slika {{ loop.index }}"></button>{% endfor %}
+      {%- for s in naslovne.slike %}<button type="button" aria-label="Slika {{ loop.index }}"></button>{% endfor %}
     </div>
     {%- endif %}
   </div>
@@ -60,9 +48,7 @@ layout: base.njk
       {%- if ta.content | striptags | trim %}
       <div class="besedilo">{{ ta.content | safe }}</div>
       {%- endif %}
-      {%- if ta.data.pdf %}
-      <a class="btn btn-velik" href="{{ ta | pdfUrl }}" target="_blank" rel="noopener">{{ ikona("knjiga") }} Preberi oznanila</a>
-      {%- endif %}
+      <a class="btn btn-velik" href="{{ ta.url }}">{{ ikona("knjiga") }} Preberi oznanila</a>
     </article>
     {%- else %}
     <article class="ta-teden"><p>Oznanila bodo kmalu objavljena.</p></article>
@@ -70,7 +56,7 @@ layout: base.njk
     {%- set prejsnja = collections.oznanila.slice(1, 3) %}
     <div class="prejsnja">
       {%- for o in prejsnja %}
-      <a class="prejsnje" href="{% if o.data.pdf %}{{ o | pdfUrl }}{% else %}/oznanila/{% endif %}"{% if o.data.pdf %} target="_blank" rel="noopener"{% endif %}>
+      <a class="prejsnje" href="{{ o.url }}">
         <span class="oznaka">{% if loop.first %}Prejšnji teden{% else %}Pred dvema tednoma{% endif %}</span>
         <strong>{{ o | naslovOznanil }}</strong>
         <span class="muted">nedelja, {{ o.data.datum | datum }}</span>
@@ -137,7 +123,7 @@ layout: base.njk
   <div class="novice-mreza">
     {%- for c in collections.novice.slice(0, 3) %}
     {%- set slika = c.data.slika or (c.data.galerija[0] if c.data.galerija) %}
-    <a class="novica" href="/novice/#{{ c | vnos }}">
+    <a class="novica" href="{{ c.url }}">
       {%- if slika %}<img src="{{ slika }}" alt="" loading="lazy">{% endif %}
       <strong>{{ c.data.title }}</strong>
       <span>{{ c.content | izvlecek }}</span>

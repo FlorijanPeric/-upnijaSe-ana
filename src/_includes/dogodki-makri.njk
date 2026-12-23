@@ -1,0 +1,14 @@
+{#- Skupni makri: ikona(ime), dogodek(d, velik). Uvoz: {% from "dogodki-makri.njk" import ikona, dogodek %} -#}
+{%- macro ikona(ime) %}<svg class="ikona" aria-hidden="true"><use href="#i-{{ ime or 'koledar' }}"/></svg>{% endmacro %}
+{%- macro dogodek(d, velik) %}
+<li class="dogodek{% if d.pomembno %} pomembno{% endif %}{% if velik %} velik{% endif %}" data-od-dne="{{ d.iso }}" data-do-dne="{{ d.isoDo or d.iso }}"{% if d.pomembno %} data-pomembno{% endif %} data-kal="{{ d.naslov }}" data-do="{{ d.isoDo or d.iso }}">
+  <div class="dogodek-datum" aria-hidden="true"><span class="dan">{{ d.datum | danVMesecu }}</span><span class="mes">{{ d.datum | mesec }}</span></div>
+  <div class="dogodek-ikona">{{ ikona(d.ikona) }}</div>
+  <div class="dogodek-besedilo">
+    {%- if d.pomembno %}<span class="oznaka-pomembno">Pomembno</span>{% endif %}
+    <strong>{{ d.naslov }}</strong>
+    <span class="kdaj">{{ d.datum | dan }}, {{ d.datum | datum }}{% if d.isoDo and d.isoDo != d.iso %} – {{ d.do | dan }}, {{ d.do | datum }}{% endif %}{% if d.ura %} · ob {{ d.ura }}{% endif %}</span>
+    {%- if d.opis %}<span class="opis">{{ d.opis }}</span>{% endif %}
+  </div>
+</li>
+{%- endmacro %}

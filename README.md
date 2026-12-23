@@ -73,6 +73,22 @@ v urejevalniku, preden objaviš. Ključa nikoli ne shranjuj v repo.
 Urejevalnik lokalno: odpri http://localhost:8080/admin/ v Chrome/Edge →
 *Work with Local Repository* → izberi to mapo. Spremembe se zapišejo direktno v `src/`.
 
+## Prijava v urejevalnik
+
+Repo je na GitHubu (`FlorijanPeric/-upnijaSe-ana`), urejevalnik je nanj že povezan.
+
+- **Z žetonom** (deluje takoj): v GitHubu *Settings → Developer settings → Fine-grained tokens*, dostop samo do
+  tega repoja, pravica *Contents: Read and write*. Na `/admin/` izberi *Sign In Using Access Token*.
+- **Z gumbom »Sign In with GitHub«**: potrebuje prijavni strežnik (brezplačni Cloudflare Worker
+  [sveltia-cms-auth](https://github.com/sveltia/sveltia-cms-auth)), naslov vpiši v `config.yml` kot `base_url`.
+- Urejati lahko samo člani repoja. Vsaka objava je commit v `main`.
+
+## Podstrani
+
+- **Novice**: vsaka ima svojo stran `/novice/<ime>/` (ime = naslov datoteke brez datuma), s slikami in listanjem.
+- **Oznanila**: vsak teden ima stran `/oznanila/LLLL-MM-DD/`: dogodki, besedilo, PDF prikazan kar na strani
+  (pdf.js v `src/vendor/pdfjs/`, deluje tudi na telefonih), prenos PDF-ja in besedilo iz PDF-ja (tudi za iskanje).
+
 ## Ob izbiri gostovanja
 
 1. Repo potisni na GitLab (ali GitHub).

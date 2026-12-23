@@ -1,0 +1,28 @@
+---
+layout: base.njk
+---
+{%- set prejsnja = collections.novice | getNextCollectionItem(page) %}
+{%- set naslednja = collections.novice | getPreviousCollectionItem(page) %}
+<nav class="drobtine" aria-label="Pot"><a href="/">Domov</a> › <a href="/novice/">Novice</a></nav>
+
+<article class="novica-stran" data-uredi="novice/entries/{{ page.inputPath | replace('./src/novice/', '') | replace('.md', '') }}">
+  <p class="oznaka">{{ page.date | dan }}, {{ page.date | datum }}</p>
+  <h1>{{ title }}</h1>
+  {%- if slika %}
+  <img class="novica-slika" src="{{ slika }}" alt="{{ title }}">
+  {%- endif %}
+  <div class="vsebina">{{ content | safe }}</div>
+  {%- if galerija and galerija.length %}
+  <div class="gallery">
+    {%- for s in galerija %}
+    <a href="{{ s }}" target="_blank" rel="noopener"><img src="{{ s }}" alt="{{ title }} – slika {{ loop.index }}" loading="lazy"></a>
+    {%- endfor %}
+  </div>
+  {%- endif %}
+</article>
+
+<nav class="listanje" aria-label="Druge novice">
+  {%- if naslednja %}<a class="prejsnje" href="{{ naslednja.url }}"><span class="oznaka">← Novejša</span><strong>{{ naslednja.data.title }}</strong></a>{% else %}<span></span>{% endif %}
+  {%- if prejsnja %}<a class="prejsnje desno" href="{{ prejsnja.url }}"><span class="oznaka">Starejša →</span><strong>{{ prejsnja.data.title }}</strong></a>{% endif %}
+</nav>
+<p><a href="/novice/">&larr; Vse novice</a></p>

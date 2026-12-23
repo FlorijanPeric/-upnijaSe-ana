@@ -1,7 +1,12 @@
 {
   "naslov": "Božič 2026",
   "od": "2026-11-29",
-  "do": "2027-01-06",
-  "uvod": "",
-  "mase": []
+  "do": "2026-12-27",
+  "uvod": "Božični ofer: v Povirju za cerkev v Povirju, v Sežani za poplačilo dolgov za Pastoralni dom.",
+  "mase": [
+    { "dan": "Sveti večer, četrtek 24. 12.", "ure": "Štorje 17.00 · Sežana 18.30 · Povir 22.00 (polnočnica) · Sežana 24.00 (polnočnica, božičnica ob 23.20)" },
+    { "dan": "Božič, petek 25. 12.", "ure": "Povir 9.00 · Sežana 10.30" },
+    { "dan": "Sveti Štefan, sobota 26. 12.", "ure": "Štorje 17.00 · Sežana 18.30 · božični koncert na Guri ob 16.30" },
+    { "dan": "Nedelja Svete družine, 27. 12.", "ure": "Povir 9.00 · Sežana 10.30 (blagoslov otrok in družin) · Sežana 18.30" }
+  ]
 }

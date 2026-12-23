@@ -249,3 +249,54 @@
   el.appendChild(document.createTextNode(besedilo));
   el.hidden = false;
 })();
+
+// Oznanila: PDF prikaži kar na strani (pdf.js), stran za stranjo – deluje tudi na telefonih.
+(function () {
+  var okvir = document.querySelector(".pdf-pregled[data-pdf]");
+  if (!okvir) return;
+  var PDFJS = "/vendor/pdfjs/"; // pdf.js 3.11.174 (Mozilla, Apache-2.0), na istem strežniku kot stran
+  var s = document.createElement("script");
+  s.src = PDFJS + "pdf.min.js";
+  s.onerror = function () { okvir.classList.add("napaka"); };
+  s.onload = function () {
+    var lib = window["pdfjs-dist/build/pdf"];
+    if (!lib) return okvir.classList.add("napaka");
+    lib.GlobalWorkerOptions.workerSrc = PDFJS + "pdf.worker.min.js";
+    lib.getDocument(okvir.getAttribute("data-pdf")).promise.then(function (pdf) {
+      okvir.querySelector(".pdf-nalaganje").remove();
+      var risi = function (st, platno) {
+        pdf.getPage(st).then(function (stran) {
+          var sirina = okvir.clientWidth;
+          var osnovna = stran.getViewport({ scale: 1 });
+          var gostota = Math.min(window.devicePixelRatio || 1, 2);
+          var vp = stran.getViewport({ scale: (sirina / osnovna.width) * gostota });
+          platno.width = vp.width;
+          platno.height = vp.height;
+          stran.render({ canvasContext: platno.getContext("2d"), viewport: vp }).promise.then(function () {
+            platno.style.aspectRatio = ""; // od zdaj velja pravo razmerje narisane strani
+          });
+        });
+      };
+      var opazovalec = "IntersectionObserver" in window ? new IntersectionObserver(function (vnosi) {
+        vnosi.forEach(function (v) {
+          if (v.isIntersecting) { opazovalec.unobserve(v.target); risi(+v.target.dataset.stran, v.target); }
+        });
+      }, { rootMargin: "400px" }) : null;
+      return pdf.getPage(1).then(function (prva) {
+      var v1 = prva.getViewport({ scale: 1 });
+      var razmerje = v1.width + " / " + v1.height; // pokončna ali ležeča stran
+      for (var i = 1; i <= pdf.numPages; i++) {
+        var platno = document.createElement("canvas");
+        platno.dataset.stran = i;
+        platno.setAttribute("role", "img");
+        platno.setAttribute("aria-label", "Oznanila, stran " + i + " od " + pdf.numPages);
+        okvir.appendChild(platno);
+        // rezerviraj prostor (razmerje prve strani), da stran ne skače med nalaganjem
+        platno.style.aspectRatio = razmerje;
+        if (opazovalec) opazovalec.observe(platno); else risi(i, platno);
+      }
+      });
+    }, function () { okvir.classList.add("napaka"); });
+  };
+  document.head.appendChild(s);
+})();
